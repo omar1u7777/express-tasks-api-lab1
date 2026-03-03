@@ -1,0 +1,27 @@
+{
+  "name": "express-tasks-api",
+  "version": "1.0.0",
+  "description": "REST API for tasks with Express and MariaDB",
+  "main": "app.js",
+  "scripts": {
+    "start": "node --env-file=.env app",
+    "dev": "npx nodemon --env-file=.env app",
+    "test": "npx c8 mocha"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.2.1",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.18.2"
+  },
+  "devDependencies": {
+    "c8": "^10.0.0",
+    "chai": "^5.0.0",
+    "mocha": "^11.0.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.0.0"
+  }
+}
