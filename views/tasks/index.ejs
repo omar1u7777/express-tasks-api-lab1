@@ -1,0 +1,36 @@
+<%- include('../partials/header', { title: 'All Tasks' }) %>
+
+<h1>All Tasks</h1>
+<a href="/tasks/new" class="btn" style="margin-bottom: 20px; display: inline-block;">+ New Task</a>
+
+<% if (tasks.length === 0) { %>
+  <p>No tasks yet. <a href="/tasks/new">Create one!</a></p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% tasks.forEach(task => { %>
+        <tr>
+          <td><%= task.id %></td>
+          <td><a href="/tasks/<%= task.id %>"><%= task.title %></a></td>
+          <td><%= task.completed ? '✅ Done' : '⏳ Pending' %></td>
+          <td>
+            <a href="/tasks/<%= task.id %>/edit" class="btn">Edit</a>
+            <form method="POST" action="/tasks/<%= task.id %>/delete" style="display:inline;">
+              <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this task?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

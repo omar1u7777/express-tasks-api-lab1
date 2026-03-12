@@ -13,7 +13,7 @@ class DatabaseService {
       password: process.env.DB_PASSWORD,
       database: process.env.DB_SCHEMA,
     })
-    console.log('Database connected.')
+    console.log('Databas ansluten.')
   }
 
   async query(sql, params = []) {
@@ -25,7 +25,7 @@ class DatabaseService {
     if (this.connection) {
       await this.connection.end()
       this.connection = null
-      console.log('Database connection closed.')
+      console.log('Databasanslutning stängd.')
     }
   }
 }

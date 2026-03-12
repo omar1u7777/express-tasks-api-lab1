@@ -1,0 +1,33 @@
+<%- include('partials/header', { title: 'Home' }) %>
+
+<h1>Welcome to the Task Manager</h1>
+<p>This application was built through Lab 1, 2 and 3.</p>
+
+<div class="card">
+  <h2>Pages</h2>
+  <ul>
+    <li><a href="/friday">Friday page</a> – shows the current date and day. Try <a href="/friday?date=2026-02-27">/friday?date=2026-02-27</a> to test a specific date.</li>
+    <li><a href="/tasks">Tasks</a> – manage your tasks (create, view, edit, delete).</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>API (Lab 1)</h2>
+  <ul>
+    <li><code>GET /api/v1/tasks</code> – get all tasks as JSON</li>
+    <li><code>GET /api/v1/tasks/:id</code> – get one task</li>
+    <li><code>POST /api/v1/tasks</code> – create a task</li>
+    <li><code>PATCH /api/v1/tasks/:id</code> – partial update</li>
+    <li><code>PUT /api/v1/tasks/:id</code> – full replace</li>
+    <li><code>DELETE /api/v1/tasks/:id</code> – delete a task</li>
+  </ul>
+
+  <h2>Security API (Lab 2)</h2>
+  <ul>
+    <li><code>POST /api/v1/login</code> – login as "doe"/"doe", get a JWT token</li>
+    <li><code>GET /api/v1/protected?apikey=my-secret-api-key</code> – protected by API key</li>
+    <li><code>GET /api/v1/secret</code> – protected by JWT (Authorization header)</li>
+  </ul>
+</div>
+
+<%- include('partials/footer') %>

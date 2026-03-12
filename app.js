@@ -1,11 +1,11 @@
 import { app } from './src/express.js'
 import databaseService from './src/service/DatabaseService.js'
 
-// Connect to the database
+// Anslut till databasen
 await databaseService.connect()
 
 const PORT = process.env.PORT || 3000
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`)
+  console.log(`Servern körs på port ${PORT}`)
 })

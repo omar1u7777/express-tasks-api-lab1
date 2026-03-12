@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'Task #' + task.id }) %>
+
+<h1>Task #<%= task.id %></h1>
+
+<div class="card">
+  <p><strong>Title:</strong> <%= task.title %></p>
+  <p><strong>Status:</strong> <%= task.completed ? '✅ Done' : '⏳ Pending' %></p>
+  <p><strong>Created:</strong> <%= new Date(task.created_at).toLocaleString() %></p>
+  <p><strong>Updated:</strong> <%= new Date(task.updated_at).toLocaleString() %></p>
+</div>
+
+<a href="/tasks/<%= task.id %>/edit" class="btn">Edit</a>
+&nbsp;
+<form method="POST" action="/tasks/<%= task.id %>/delete" style="display:inline;">
+  <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this task?')">Delete</button>
+</form>
+&nbsp;
+<a href="/tasks" class="btn">Back to list</a>
+
+<%- include('../partials/footer') %>

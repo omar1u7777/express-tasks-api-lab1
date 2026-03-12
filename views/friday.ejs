@@ -1,0 +1,29 @@
+<%- include('partials/header', { title: 'Friday?' }) %>
+
+<h1>What day is it?</h1>
+
+<div class="card">
+  <p><strong>Date:</strong> <%= dateStr %></p>
+  <p><strong>Day:</strong> <%= dayName %></p>
+
+  <% if (isFriday) { %>
+    <div style="background: gold; padding: 20px; border-radius: 10px; text-align: center; margin-top: 20px;">
+      <h2 style="font-size: 3em; margin: 0;">🎉 IT'S FRIDAY! 🎉</h2>
+      <p style="font-size: 1.5em;">The weekend is basically here. You made it!</p>
+      <p style="font-size: 2em;">🕺💃🍕🎸🥳</p>
+      <p style="font-size: 1.2em; font-style: italic;">"Friday, Friday, gotta get down on Friday!"</p>
+    </div>
+  <% } else { %>
+    <div style="background: #dfe6e9; padding: 20px; border-radius: 10px; margin-top: 20px;">
+      <p>Not Friday yet. Keep going! 💪</p>
+    </div>
+  <% } %>
+</div>
+
+<p style="margin-top: 20px; color: #666;">
+  Test a specific date: 
+  <a href="/friday?date=2026-02-27">/friday?date=2026-02-27</a> (a Friday) |
+  <a href="/friday?date=2026-03-11">/friday?date=2026-03-11</a> (a Wednesday)
+</p>
+
+<%- include('partials/footer') %>

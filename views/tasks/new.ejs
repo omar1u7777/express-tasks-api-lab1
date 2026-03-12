@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: 'New Task' }) %>
+
+<h1>Create a New Task</h1>
+
+<div class="card">
+  <form method="POST" action="/tasks">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" placeholder="What needs to be done?" required>
+    </div>
+    <div class="form-group">
+      <label for="completed">Status</label>
+      <select id="completed" name="completed">
+        <option value="false">⏳ Pending</option>
+        <option value="true">✅ Done</option>
+      </select>
+    </div>
+    <button type="submit">Create Task</button>
+    &nbsp;
+    <a href="/tasks" class="btn">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

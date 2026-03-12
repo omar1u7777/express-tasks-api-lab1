@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: 'Edit Task #' + task.id }) %>
+
+<h1>Edit Task #<%= task.id %></h1>
+
+<div class="card">
+  <form method="POST" action="/tasks/<%= task.id %>/update">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" value="<%= task.title %>" required>
+    </div>
+    <div class="form-group">
+      <label for="completed">Status</label>
+      <select id="completed" name="completed">
+        <option value="false" <%= !task.completed ? 'selected' : '' %>>⏳ Pending</option>
+        <option value="true"  <%= task.completed  ? 'selected' : '' %>>✅ Done</option>
+      </select>
+    </div>
+    <button type="submit">Save Changes</button>
+    &nbsp;
+    <a href="/tasks/<%= task.id %>" class="btn">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>
